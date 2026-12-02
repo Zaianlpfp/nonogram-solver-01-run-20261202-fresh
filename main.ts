@@ -27,7 +27,13 @@ const solver = new Solver(topSide, Math.max(1, topBlocks));
 // smallest first. PASS1_CAP is deliberately below the whole pool: the big
 // 60-70 puzzles can swallow a full pass-1 cap in root probing alone, so the
 // remainder must stay available for a second attempt on them.
-const TOTAL_WORK = 600000;
+//
+// TOTAL_WORK is capped at 350,000, not the full 600,000 the small puzzles
+// could absorb: at 600,000 the practice run took ~44 s of the 60 s wall
+// budget (76%), and the final set is a new draw that can be harder while the
+// server sandbox can run slower than this machine. At 350,000 the practice
+// score is unchanged (600,000) and the wall drops to ~26 s.
+const TOTAL_WORK = 350000;
 const PASS1_CAP = 120000;
 let left = TOTAL_WORK;
 const done = new Map<string, Int8Array>();
